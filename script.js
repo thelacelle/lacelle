@@ -4,7 +4,7 @@ const cookiesCatalog = [
         nome: "Tradicional",
         categoria: "tradicionais",
         peso: "80g",
-        preco: 10.00,
+        preco: 8.00,
         descricao: "Cookie tradicional com gotas de chocolate.",
         imagem: "img/cookie-tradicional.jpg"
     },
@@ -13,7 +13,7 @@ const cookiesCatalog = [
         nome: "Tradicional Choco",
         categoria: "tradicionais",
         peso: "80g",
-        preco: 11.00,
+        preco: 9.00,
         descricao: "Cookie com massa e gotas de chocolate.",
         imagem: "img/cookie-tradicional-choco.jpg"
     },
@@ -22,7 +22,7 @@ const cookiesCatalog = [
         nome: "Kinder Bueno",
         categoria: "recheados",
         peso: "100g",
-        preco: 15.00,
+        preco: 12.00,
         descricao: "Cookie tradicional com recheio de Kinder Bueno.",
         imagem: "img/cookie-kinder.jpg"
     },
@@ -31,7 +31,7 @@ const cookiesCatalog = [
         nome: "Double Choco",
         categoria: "recheados",
         peso: "100g",
-        preco: 15.00,
+        preco: 13.50,
         descricao: "Cookie com massa de chocolate com recheio de Nutella.",
         imagem: "img/cookie-double-choco.jpg"
     },
@@ -40,7 +40,7 @@ const cookiesCatalog = [
         nome: "Nutella",
         categoria: "recheados",
         peso: "100g",
-        preco: 14.50,
+        preco: 12.50,
         descricao: "Cookie tradicional com recheio de Nutella.",
         imagem: "img/cookie-nutella.jpg"
     },
@@ -49,7 +49,7 @@ const cookiesCatalog = [
         nome: "Cappuccino",
         categoria: "recheados",
         peso: "100g",
-        preco: 14.00,
+        preco: 11.00,
         descricao: "Cookie tradicional com creme de café suave.",
         imagem: "img/cookie-cappuccino.jpg"
     },
@@ -58,7 +58,7 @@ const cookiesCatalog = [
         nome: "Golden",
         categoria: "recheados",
         peso: "100g",
-        preco: 14.50,
+        preco: 10.00,
         descricao: "Cookie tradicional com recheio de caramelo salgado.",
         imagem: "img/cookie-golden.jpg"
     }
@@ -185,8 +185,10 @@ function updateCartSummary() {
 
     if (totalCount > 0) {
         floatingCartBar.classList.remove("hidden");
+        menuScreen.classList.add("has-cart");
     } else {
         floatingCartBar.classList.add("hidden");
+        menuScreen.classList.remove("has-cart");
     }
 
     renderDrawerItems();

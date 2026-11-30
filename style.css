@@ -68,10 +68,10 @@ body {
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgba(38, 18, 10, 0.25) 0%,
-        rgba(38, 18, 10, 0.35) 50%,
-        rgba(38, 18, 10, 0.82) 78%,
-        rgba(38, 18, 10, 0.95) 100%
+        rgba(38, 18, 10, 0.28) 0%,
+        rgba(38, 18, 10, 0.48) 45%,
+        rgba(38, 18, 10, 0.84) 76%,
+        rgba(38, 18, 10, 0.96) 100%
     );
 }
 
@@ -79,39 +79,60 @@ body {
     position: relative;
     z-index: 2;
     height: 100%;
-    padding: 44px 28px 54px 28px;
+    padding: 40px 28px 52px 28px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.splash-center-logo {
+    margin: auto 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: logoCenterReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+
+.splash-hero-logo {
+    width: 380px;
+    max-width: 380px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.55));
 }
 
 .splash-bottom-content {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
 }
 
-.brand-hero-name {
+.hero-subtitle {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 48px;
-    font-weight: 600;
-    letter-spacing: 6px;
+    font-style: italic;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.3;
     color: var(--cream-paper);
-    line-height: 1.05;
     margin-bottom: 10px;
     opacity: 0;
-    animation: textRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    animation: textRise 0.8s ease 0.35s forwards;
 }
 
-.hero-subtitle {
-    font-size: 14px;
-    line-height: 1.5;
+.hero-cta-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
     color: #F4D5A6;
-    letter-spacing: 0.4px;
-    margin-bottom: 30px;
+    margin-bottom: 22px;
     opacity: 0;
-    animation: textRise 0.8s ease 0.4s forwards;
+    animation: textRise 0.8s ease 0.5s forwards;
 }
 
 .btn-circle-arrow {
@@ -127,8 +148,8 @@ body {
     cursor: pointer;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     opacity: 0;
-    animation: circlePop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards,
-               circlePulse 3s ease-in-out 1.5s infinite;
+    animation: circlePop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards,
+               circlePulse 3s ease-in-out 1.6s infinite;
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -146,8 +167,12 @@ body {
 }
 
 .menu-screen {
-    padding-bottom: 90px;
+    padding-bottom: 0;
     animation: fadeIn 0.55s ease;
+}
+
+.menu-screen.has-cart {
+    padding-bottom: 78px;
 }
 
 .menu-topbar {
@@ -166,7 +191,7 @@ body {
 .topbar-logo-btn {
     background: transparent;
     border: none;
-    height: 40px;
+    height: 60px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -381,54 +406,61 @@ body {
 }
 
 .menu-footer {
-    margin-top: 38px;
-    padding: 28px 20px;
+    margin-top: 20px;
+    padding: 30px 20px 10px 20px;
     text-align: center;
     border-top: 1px solid var(--border-hairline);
 }
 
 .footer-ornament {
     color: var(--terracotta-red);
-    font-size: 16px;
-    margin-bottom: 8px;
+    font-size: 11px;
+    line-height: 1;
+    margin-bottom: 2px;
 }
 
 .footer-brand {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     color: var(--terracotta-red);
-    margin-bottom: 4px;
+    line-height: 1.1;
+    margin-bottom: 10px;
 }
 
 .footer-note {
-    font-size: 13px;
+    font-size: 11px;
     color: var(--ink-muted);
-    margin-bottom: 16px;
+    margin-bottom: 8px;
 }
 
 .social-links-row {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 8px;
 }
 
 .social-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 10px 20px;
+    gap: 5px;
+    padding: 5px 14px;
     border-radius: 50px;
     border: 1px solid var(--terracotta-red);
     background-color: var(--cream-card);
     color: var(--terracotta-red);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     text-decoration: none;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.social-pill svg {
+    width: 12px;
+    height: 12px;
 }
 
 .social-pill:active {
@@ -438,10 +470,12 @@ body {
 }
 
 .footer-copyright {
-    font-size: 11px;
-    letter-spacing: 1px;
+    font-size: 10px;
+    letter-spacing: 0.8px;
     color: var(--ink-muted);
     opacity: 0.85;
+    margin-top: 40px;
+    margin-bottom: 10px;
 }
 
 .floating-cart-bar {
@@ -616,10 +650,21 @@ body {
     }
 }
 
+@keyframes logoCenterReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 @keyframes textRise {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
     }
     to {
         opacity: 1;

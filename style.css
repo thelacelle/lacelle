@@ -181,7 +181,7 @@ body {
     z-index: 15;
     background-color: rgba(253, 244, 220, 0.94);
     backdrop-filter: blur(8px);
-    padding: 14px 20px;
+    padding: 5px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -191,7 +191,7 @@ body {
 .topbar-logo-btn {
     background: transparent;
     border: none;
-    height: 60px;
+    height: 80px;
     cursor: pointer;
     display: flex;
     align-items: center;

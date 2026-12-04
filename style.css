@@ -86,7 +86,7 @@ body {
     align-items: center;
 }
 
-.splash-center-logo {
+.splash-center-brand {
     margin: auto 0;
     width: 100%;
     display: flex;
@@ -96,12 +96,12 @@ body {
     animation: logoCenterReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
 }
 
-.splash-hero-logo {
-    width: 380px;
-    max-width: 380px;
+.splash-brand-svg {
+    width: 360px;
+    max-width: 360px;
     height: auto;
     display: block;
-    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.5));
 }
 
 .splash-bottom-content {
@@ -110,18 +110,6 @@ body {
     flex-direction: column;
     align-items: center;
     text-align: center;
-}
-
-.hero-subtitle {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 21px;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--cream-paper);
-    margin-bottom: 10px;
-    opacity: 0;
-    animation: textRise 0.8s ease 0.35s forwards;
 }
 
 .hero-cta-label {
@@ -377,6 +365,13 @@ body {
     background-color: var(--terracotta-deep);
 }
 
+.btn-add-direct:disabled {
+    background-color: #D7C6A9;
+    color: #8C7866;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .card-qty-control {
     width: 100%;
     display: flex;
@@ -403,6 +398,158 @@ body {
     font-size: 13px;
     font-weight: 700;
     color: var(--ink-brown);
+}
+
+/* KIT PRESENTE */
+.kit-card {
+    grid-column: 1 / -1;
+}
+
+.kit-card .product-photo-container {
+    height: 175px;
+}
+
+.kit-card .product-info {
+    padding: 16px;
+}
+
+.kit-card .product-name {
+    font-size: 22px;
+}
+
+.kit-selector-box {
+    background-color: var(--cream-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.kit-selector-header {
+    background-color: #FFFFFF;
+    border-radius: 11px 11px 0 0;
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 10px 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.kit-selector-body {
+    padding: 6px 12px 12px 12px;
+}
+
+.kit-counter-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background-color: var(--cream-warm);
+    color: var(--terracotta-red);
+}
+
+.kit-counter-badge.complete {
+    background-color: var(--terracotta-red);
+    color: var(--cream-paper);
+}
+
+.kit-flavor-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+}
+
+.kit-flavor-row + .kit-flavor-row {
+    border-top: 1px dashed var(--border-hairline);
+}
+
+.kit-flavor-meta {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.kit-flavor-meta strong {
+    font-size: 13px;
+    color: var(--ink-brown);
+    margin-bottom: 2px;
+}
+
+.kit-flavor-meta small {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--ink-muted);
+}
+
+.kit-mini-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--cream-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: 50px;
+    padding: 4px 10px;
+    flex-shrink: 0;
+}
+
+.kit-mini-control button {
+    background: transparent;
+    border: none;
+    color: var(--terracotta-red);
+    font-size: 16px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.kit-mini-control button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.kit-mini-control span {
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 14px;
+    text-align: center;
+    color: var(--ink-brown);
+}
+
+.kit-packaging-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.kit-packaging-row strong {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-brown);
+}
+
+.kit-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.kit-price-row span {
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.kit-price-row .product-price {
+    margin-bottom: 0;
+    font-size: 16px;
 }
 
 .menu-footer {
@@ -589,12 +736,20 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
 }
 
 .drawer-item-details h4 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 17px;
     color: var(--ink-brown);
+}
+
+.drawer-item-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin: 2px 0 3px 0;
 }
 
 .drawer-item-details span {
@@ -606,6 +761,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
 }
 
 .drawer-qty-actions button {
@@ -624,9 +780,15 @@ body {
     justify-content: space-between;
     align-items: center;
     font-size: 16px;
-    margin-bottom: 16px;
+    margin-bottom: 6px;
     padding-top: 12px;
     border-top: 1px solid var(--border-hairline);
+}
+
+.drawer-shipping-note {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
 }
 
 .btn-whatsapp-order {

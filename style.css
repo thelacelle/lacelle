@@ -859,7 +859,6 @@ body {
     color: var(--ink-muted);
     opacity: 0.9;
     padding-top: 16px;
-    border-top: 1px solid var(--border-hairline);
 }
 
 .floating-cart-bar {

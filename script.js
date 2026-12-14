@@ -1,8 +1,9 @@
-const cookiesCatalog = [
+const productsCatalog = [
     {
         id: 1,
         nome: "Tradicional",
-        categoria: "tradicionais",
+        tipo: "cookies",
+        subcategoria: "tradicionais",
         peso: "80g",
         preco: 8.00,
         descricao: "Cookie tradicional com gotas de chocolate.",
@@ -11,7 +12,8 @@ const cookiesCatalog = [
     {
         id: 2,
         nome: "Tradicional Choco",
-        categoria: "tradicionais",
+        tipo: "cookies",
+        subcategoria: "tradicionais",
         peso: "80g",
         preco: 9.00,
         descricao: "Cookie com massa e gotas de chocolate.",
@@ -20,7 +22,8 @@ const cookiesCatalog = [
     {
         id: 3,
         nome: "Kinder Bueno",
-        categoria: "recheados",
+        tipo: "cookies",
+        subcategoria: "recheados",
         peso: "100g",
         preco: 12.00,
         descricao: "Cookie tradicional com recheio de Kinder Bueno.",
@@ -29,7 +32,8 @@ const cookiesCatalog = [
     {
         id: 4,
         nome: "Double Choco",
-        categoria: "recheados",
+        tipo: "cookies",
+        subcategoria: "recheados",
         peso: "100g",
         preco: 13.50,
         descricao: "Cookie com massa de chocolate com recheio de Nutella.",
@@ -38,7 +42,8 @@ const cookiesCatalog = [
     {
         id: 5,
         nome: "Nutella",
-        categoria: "recheados",
+        tipo: "cookies",
+        subcategoria: "recheados",
         peso: "100g",
         preco: 12.50,
         descricao: "Cookie tradicional com recheio de Nutella.",
@@ -47,7 +52,8 @@ const cookiesCatalog = [
     {
         id: 6,
         nome: "Cappuccino",
-        categoria: "recheados",
+        tipo: "cookies",
+        subcategoria: "recheados",
         peso: "100g",
         preco: 11.00,
         descricao: "Cookie tradicional com creme de café suave.",
@@ -56,14 +62,26 @@ const cookiesCatalog = [
     {
         id: 7,
         nome: "Golden",
-        categoria: "recheados",
+        tipo: "cookies",
+        subcategoria: "recheados",
         peso: "100g",
         preco: 10.00,
         descricao: "Cookie tradicional com recheio de caramelo salgado.",
         imagem: "img/cookie-golden.jpg"
+    },
+    {
+        id: 8,
+        nome: "Banoffee Inteira",
+        tipo: "sobremesas",
+        destaque: true,
+        peso: "1kg",
+        preco: 80.00,
+        descricao: "Torta inteira com base de biscoito amanteigado, doce de leite cremoso, banana fresca e chantilly suave com toque de canela.",
+        imagem: "img/banner-banoffee.jpg"
     }
 ];
 
+/*
 const kitsCatalog = [
     {
         id: "classico",
@@ -130,6 +148,7 @@ const kitDrafts = {
     classico: { tradicional: 0, tradicionalChoco: 0 },
     especial: { nutella: 0, kinder: 0, golden: 0 }
 };
+*/
 
 let activeFilter = "todos";
 const cartMap = new Map();
@@ -150,30 +169,38 @@ function goToMenu() {
     setTimeout(() => {
         splashScreen.classList.add("hidden");
         menuScreen.classList.remove("hidden");
-    }, 600);
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }, 420);
 }
 
 document.getElementById("btn-enter").addEventListener("click", goToMenu);
 
 document.getElementById("btn-back-splash").addEventListener("click", () => {
     menuScreen.classList.add("hidden");
-    splashScreen.classList.remove("hidden", "leave");
+    splashScreen.classList.remove("hidden");
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            splashScreen.classList.remove("leave");
+        });
+    });
 });
 
-function updateItemQuantity(cookieId, delta) {
-    const currentQty = cartMap.get(cookieId) || 0;
+function updateItemQuantity(productId, delta) {
+    const currentQty = cartMap.get(productId) || 0;
     const nextQty = currentQty + delta;
 
     if (nextQty <= 0) {
-        cartMap.delete(cookieId);
+        cartMap.delete(productId);
     } else {
-        cartMap.set(cookieId, nextQty);
+        cartMap.set(productId, nextQty);
     }
 
     renderCatalog();
     updateCartSummary();
 }
 
+/*
 function getKitDraftTotalCount(kitId) {
     const draft = kitDrafts[kitId];
     return Object.values(draft).reduce((sum, qty) => sum + qty, 0);
@@ -250,10 +277,77 @@ function updateKitCartQuantity(cartKitId, delta) {
 
     updateCartSummary();
 }
+*/
 
-function renderKitSection() {
-    cookiesGrid.innerHTML = "";
+function appendSectionHeading(titleText, isSecondary = false) {
+    const heading = document.createElement("div");
+    heading.className = isSecondary ? "catalog-section-heading secondary" : "catalog-section-heading";
+    heading.innerHTML = `<h2>${titleText}</h2>`;
+    cookiesGrid.appendChild(heading);
+}
 
+function appendSubHeading(titleText, isSpaced = false) {
+    const sub = document.createElement("div");
+    sub.className = isSpaced ? "catalog-sub-heading spaced" : "catalog-sub-heading";
+    sub.innerHTML = `<h3>${titleText}</h3>`;
+    cookiesGrid.appendChild(sub);
+}
+
+function appendProductCards(list) {
+    list.forEach(product => {
+        const qtyInCart = cartMap.get(product.id) || 0;
+
+        const card = document.createElement("article");
+        card.className = product.destaque ? "product-card featured-card" : "product-card";
+
+        const actionMarkup = qtyInCart === 0
+            ? `<button type="button" class="btn-add-direct" data-action="add" data-id="${product.id}">+ Adicionar</button>`
+            : `<div class="card-qty-control">
+                   <button type="button" data-action="dec" data-id="${product.id}">−</button>
+                   <span>${qtyInCart}</span>
+                   <button type="button" data-action="inc" data-id="${product.id}">+</button>
+               </div>`;
+
+        card.innerHTML = `
+            <div class="product-photo-container">
+                <img src="${product.imagem}" alt="${product.nome}">
+                <span class="weight-pill">${product.peso}</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">${product.nome}</h3>
+                <p class="product-desc">${product.descricao}</p>
+                <div class="product-price">${formatBRL(product.preco)}</div>
+                ${actionMarkup}
+            </div>
+        `;
+
+        cookiesGrid.appendChild(card);
+    });
+}
+
+function renderCookiesSeparated() {
+    const tradicionais = productsCatalog.filter(p => p.tipo === "cookies" && p.subcategoria === "tradicionais");
+    const recheados = productsCatalog.filter(p => p.tipo === "cookies" && p.subcategoria === "recheados");
+
+    appendSectionHeading("Cookies");
+    appendSubHeading("Tradicionais");
+    appendProductCards(tradicionais);
+
+    appendSubHeading("Recheados", true);
+    appendProductCards(recheados);
+}
+
+function appendKitCards() {
+    const comingSoonBox = document.createElement("div");
+    comingSoonBox.className = "kits-coming-soon";
+    comingSoonBox.innerHTML = `
+        <span class="coming-soon-kicker">Novidade LACELLE</span>
+        <h3>Em breve para você</h3>
+        <p>Estamos preparando caixas especiais para você presentear quem ama.</p>
+    `;
+    cookiesGrid.appendChild(comingSoonBox);
+
+    /*
     kitsCatalog.forEach(kitConfig => {
         const totalSelected = getKitDraftTotalCount(kitConfig.id);
         const isComplete = totalSelected === kitConfig.limite;
@@ -307,59 +401,50 @@ function renderKitSection() {
                 </div>
 
                 <button type="button" class="btn-add-direct" data-action="add-kit" data-kit-id="${kitConfig.id}" ${!isComplete ? "disabled" : ""}>
-                    ${isComplete ? "+ Adicionar Kit à Sacola" : `Selecione mais ${kitConfig.limite - totalSelected} cookie(s)`}
+                    + Adicionar
                 </button>
             </div>
         `;
 
         cookiesGrid.appendChild(card);
     });
+    */
 }
 
 function renderCatalog() {
-    if (activeFilter === "kits") {
-        renderKitSection();
+    cookiesGrid.innerHTML = "";
+    const sobremesas = productsCatalog.filter(p => p.tipo === "sobremesas");
+
+    if (activeFilter === "todos") {
+        renderCookiesSeparated();
+        appendSectionHeading("Sobremesas", true);
+        appendProductCards(sobremesas);
+        /*
+        appendSectionHeading("Kits Presente", true);
+        appendKitCards();
+        */
         return;
     }
 
-    cookiesGrid.innerHTML = "";
+    if (activeFilter === "cookies") {
+        renderCookiesSeparated();
+        return;
+    }
 
-    const filteredList = cookiesCatalog.filter(cookie => {
-        return activeFilter === "todos" || cookie.categoria === activeFilter;
-    });
+    if (activeFilter === "sobremesas") {
+        appendSectionHeading("Sobremesas");
+        appendProductCards(sobremesas);
+        return;
+    }
 
-    filteredList.forEach(cookie => {
-        const qtyInCart = cartMap.get(cookie.id) || 0;
-
-        const card = document.createElement("article");
-        card.className = "product-card";
-
-        const actionMarkup = qtyInCart === 0
-            ? `<button type="button" class="btn-add-direct" data-action="add" data-id="${cookie.id}">+ Adicionar</button>`
-            : `<div class="card-qty-control">
-                   <button type="button" data-action="dec" data-id="${cookie.id}">−</button>
-                   <span>${qtyInCart}</span>
-                   <button type="button" data-action="inc" data-id="${cookie.id}">+</button>
-               </div>`;
-
-        card.innerHTML = `
-            <div class="product-photo-container">
-                <img src="${cookie.imagem}" alt="Cookie ${cookie.nome}">
-                <span class="weight-pill">${cookie.peso}</span>
-            </div>
-            <div class="product-info">
-                <h3 class="product-name">${cookie.nome}</h3>
-                <p class="product-desc">${cookie.descricao}</p>
-                <div class="product-price">${formatBRL(cookie.preco)}</div>
-                ${actionMarkup}
-            </div>
-        `;
-
-        cookiesGrid.appendChild(card);
-    });
+    if (activeFilter === "kits") {
+        appendSectionHeading("Kits Presente");
+        appendKitCards();
+    }
 }
 
 cookiesGrid.addEventListener("click", (event) => {
+    /*
     const kitDec = event.target.closest("button[data-kit-dec]");
     if (kitDec) {
         updateKitDraft(kitDec.dataset.kitId, kitDec.dataset.kitDec, -1);
@@ -377,6 +462,7 @@ cookiesGrid.addEventListener("click", (event) => {
         addKitToCart(addKitBtn.dataset.kitId);
         return;
     }
+    */
 
     const btn = event.target.closest("button[data-action]");
     if (!btn) return;
@@ -405,10 +491,10 @@ function updateCartSummary() {
     let totalAmount = 0;
 
     cartMap.forEach((qty, id) => {
-        const cookie = cookiesCatalog.find(c => c.id === id);
-        if (cookie) {
+        const product = productsCatalog.find(p => p.id === id);
+        if (product) {
             totalCount += qty;
-            totalAmount += cookie.preco * qty;
+            totalAmount += product.preco * qty;
         }
     });
 
@@ -442,25 +528,26 @@ function renderDrawerItems() {
     }
 
     cartMap.forEach((qty, id) => {
-        const cookie = cookiesCatalog.find(c => c.id === id);
-        if (!cookie) return;
+        const product = productsCatalog.find(p => p.id === id);
+        if (!product) return;
 
         const row = document.createElement("div");
         row.className = "drawer-item-row";
         row.innerHTML = `
             <div class="drawer-item-details">
-                <h4>${cookie.nome} (${cookie.peso})</h4>
-                <span>${formatBRL(cookie.preco * qty)}</span>
+                <h4>${product.nome} (${product.peso})</h4>
+                <span>${formatBRL(product.preco * qty)}</span>
             </div>
             <div class="drawer-qty-actions">
-                <button type="button" data-drawer-dec="${cookie.id}">−</button>
+                <button type="button" data-drawer-dec="${product.id}">−</button>
                 <strong>${qty}</strong>
-                <button type="button" data-drawer-inc="${cookie.id}">+</button>
+                <button type="button" data-drawer-inc="${product.id}">+</button>
             </div>
         `;
         drawerItems.appendChild(row);
     });
 
+    /*
     kitsCart.forEach(kit => {
         const row = document.createElement("div");
         row.className = "drawer-item-row";
@@ -478,18 +565,23 @@ function renderDrawerItems() {
         `;
         drawerItems.appendChild(row);
     });
+    */
 }
 
 document.getElementById("drawer-items").addEventListener("click", (event) => {
     const decBtn = event.target.closest("[data-drawer-dec]");
     const incBtn = event.target.closest("[data-drawer-inc]");
+    /*
     const kitDecBtn = event.target.closest("[data-kit-drawer-dec]");
     const kitIncBtn = event.target.closest("[data-kit-drawer-inc]");
+    */
 
     if (decBtn) updateItemQuantity(Number(decBtn.dataset.drawerDec), -1);
     if (incBtn) updateItemQuantity(Number(incBtn.dataset.drawerInc), 1);
+    /*
     if (kitDecBtn) updateKitCartQuantity(kitDecBtn.dataset.kitDrawerDec, -1);
     if (kitIncBtn) updateKitCartQuantity(kitIncBtn.dataset.kitDrawerInc, 1);
+    */
 });
 
 document.getElementById("btn-view-bag").addEventListener("click", () => {
@@ -512,9 +604,9 @@ document.getElementById("btn-whatsapp-order").addEventListener("click", () => {
 
     const orderLines = [];
     cartMap.forEach((qty, id) => {
-        const cookie = cookiesCatalog.find(c => c.id === id);
-        if (cookie) {
-            orderLines.push(`• ${qty}x ${cookie.nome} (${cookie.peso}) - ${formatBRL(cookie.preco * qty)}`);
+        const product = productsCatalog.find(p => p.id === id);
+        if (product) {
+            orderLines.push(`• ${qty}x ${product.nome} (${product.peso}) - ${formatBRL(product.preco * qty)}`);
         }
     });
 
@@ -526,5 +618,66 @@ document.getElementById("btn-whatsapp-order").addEventListener("click", () => {
     const text = encodeURIComponent(`Olá! Gostaria de fazer um pedido na LACELLE:\n\n${orderLines.join("\n")}\n\nTotal: ${totalText}`);
     window.open(`https://wa.me/5511999999999?text=${text}`, "_blank");
 });
+
+/* CARROSSEL EDITORIAL */
+const carouselTrack = document.getElementById("carousel-track");
+const carouselDots = document.querySelectorAll(".carousel-dot");
+const editorialCarousel = document.getElementById("editorial-carousel");
+
+let currentSlide = 0;
+const totalSlides = carouselDots.length;
+let carouselTimer = null;
+let touchStartX = 0;
+
+function goToSlide(index) {
+    if (!carouselTrack || totalSlides === 0) return;
+    currentSlide = (index + totalSlides) % totalSlides;
+    carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+    carouselDots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentSlide);
+    });
+}
+
+function startCarouselAutoPlay() {
+    if (!editorialCarousel || totalSlides === 0) return;
+    stopCarouselAutoPlay();
+    carouselTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+    }, 4500);
+}
+
+function stopCarouselAutoPlay() {
+    if (carouselTimer) {
+        clearInterval(carouselTimer);
+        carouselTimer = null;
+    }
+}
+
+carouselDots.forEach(dot => {
+    dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.slide));
+        startCarouselAutoPlay();
+    });
+});
+
+if (editorialCarousel) {
+    editorialCarousel.addEventListener("touchstart", (event) => {
+        touchStartX = event.touches[0].clientX;
+        stopCarouselAutoPlay();
+    }, { passive: true });
+
+    editorialCarousel.addEventListener("touchend", (event) => {
+        const touchEndX = event.changedTouches[0].clientX;
+        const diff = touchStartX - touchEndX;
+
+        if (Math.abs(diff) > 40) {
+            goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+        startCarouselAutoPlay();
+    }, { passive: true });
+
+    startCarouselAutoPlay();
+}
 
 renderCatalog();

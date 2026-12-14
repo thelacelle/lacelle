@@ -71,13 +71,13 @@ const productsCatalog = [
     },
     {
         id: 8,
-        nome: "Banoffee",
+        nome: "Banoffee Inteira",
         tipo: "sobremesas",
         destaque: true,
         peso: "1kg",
         preco: 80.00,
         descricao: "Torta inteira com base de biscoito amanteigado, doce de leite cremoso, banana fresca e chantilly suave com toque de canela.",
-        imagem: "img/banner-banoffee.jpg"
+        imagem: "img/banoffee.jpg"
     }
 ];
 
@@ -154,11 +154,14 @@ let activeFilter = "todos";
 const cartMap = new Map();
 const kitsCart = [];
 
+const mobileShell = document.querySelector(".mobile-shell");
 const splashScreen = document.getElementById("splash-screen");
 const menuScreen = document.getElementById("menu-screen");
 const cookiesGrid = document.getElementById("cookies-grid");
 const floatingCartBar = document.getElementById("floating-cart-bar");
 const drawerBackdrop = document.getElementById("cart-drawer-backdrop");
+
+mobileShell.classList.add("splash-active");
 
 function formatBRL(value) {
     return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -168,6 +171,7 @@ function goToMenu() {
     splashScreen.classList.add("leave");
     setTimeout(() => {
         splashScreen.classList.add("hidden");
+        mobileShell.classList.remove("splash-active");
         menuScreen.classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "instant" });
     }, 420);
@@ -177,6 +181,7 @@ document.getElementById("btn-enter").addEventListener("click", goToMenu);
 
 document.getElementById("btn-back-splash").addEventListener("click", () => {
     menuScreen.classList.add("hidden");
+    mobileShell.classList.add("splash-active");
     splashScreen.classList.remove("hidden");
 
     requestAnimationFrame(() => {
@@ -343,7 +348,7 @@ function appendKitCards() {
     comingSoonBox.innerHTML = `
         <span class="coming-soon-kicker">Novidade LACELLE</span>
         <h3>Em breve para você</h3>
-        <p>Estamos preparando caixas especiais para você presentear quem ama.</p>
+        <p>Estamos preparando caixas especiais para você presentear quem ama ;)</p>
     `;
     cookiesGrid.appendChild(comingSoonBox);
 

@@ -71,7 +71,7 @@ const productsCatalog = [
     },
     {
         id: 8,
-        nome: "Banoffee Inteira",
+        nome: "Banoffee",
         tipo: "sobremesas",
         destaque: true,
         peso: "1kg",

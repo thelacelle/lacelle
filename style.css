@@ -25,6 +25,21 @@ body {
     min-height: 100vh;
 }
 
+body {
+    background-color: #E7DCC2;
+    color: var(--ink-brown);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+body.splash-locked {
+    overflow: hidden;
+    height: 100%;
+    overscroll-behavior: none;
+}
+
 .mobile-shell {
     width: 100%;
     max-width: 430px;
@@ -36,23 +51,20 @@ body {
     box-shadow: 0 12px 45px rgba(43, 24, 16, 0.14);
 }
 
-.mobile-shell.splash-active {
-    height: 100vh;
-    height: 100dvh;
-    max-height: 100dvh;
-    overflow: hidden;
-}
-
 .hidden {
     display: none !important;
 }
 
 .splash-screen {
+    position: fixed;
+    inset: 0;
+    margin: 0 auto;
     width: 100%;
+    max-width: 430px;
     height: 100%;
-    position: relative;
     overflow: hidden;
     background-color: #2B1810;
+    z-index: 50;
     transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

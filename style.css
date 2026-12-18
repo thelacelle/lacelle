@@ -126,6 +126,15 @@ body {
     margin-bottom: 20px;
 }
 
+.product-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--terracotta-red);
+    letter-spacing: 0.2px;
+    margin-top: -2px;
+    margin-bottom: 6px;
+}
+
 .splash-brand-hours {
     font-family: 'DM Sans', 'Cormorant Garamond', serif;
     font-size: 14px;

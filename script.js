@@ -71,7 +71,7 @@ const productsCatalog = [
     },
     {
         id: 8,
-        nome: "Banoffee",
+        nome: "Banoffee • Sob encomenda (24h de antecedência)",
         tipo: "sobremesas",
         destaque: true,
         peso: "1kg",

@@ -71,12 +71,12 @@ const productsCatalog = [
     },
     {
         id: 8,
-        nome: "Banoffee Inteira",
+        nome: "Banoffee",
         tipo: "sobremesas",
         destaque: true,
         peso: "1kg",
         preco: 80.00,
-        descricao: "Torta inteira com base de biscoito amanteigado, doce de leite cremoso, banana fresca e chantilly suave com toque de canela.",
+        descricao: "Torta de 1kg com base de biscoito amanteigado, doce de leite cremoso, banana fresca e chantilly suave com toque de canela.",
         imagem: "img/banner-banoffee.jpg"
     }
 ];

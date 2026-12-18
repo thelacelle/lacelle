@@ -69,13 +69,15 @@ const productsCatalog = [
         descricao: "Cookie tradicional com recheio de caramelo salgado.",
         imagem: "img/cookie-golden.jpg"
     },
-    {
+   {
         id: 8,
-        nome: "Banoffee • Sob encomenda (24h de antecedência)",
+        nome: "Banoffee",
+        subtitulo: "Sob encomenda (24h de antecedência)",
         tipo: "sobremesas",
         destaque: true,
         peso: "1kg",
         preco: 80.00,
+        textoBotao: "Encomendar",
         descricao: "Torta de 1kg com base de biscoito amanteigado, doce de leite cremoso, banana fresca e chantilly suave com toque de canela.",
         imagem: "img/banner-banoffee.jpg"
     }
@@ -301,12 +303,16 @@ function appendSubHeading(titleText, isSpaced = false) {
 function appendProductCards(list) {
     list.forEach(product => {
         const qtyInCart = cartMap.get(product.id) || 0;
+        const buttonLabel = product.textoBotao || "+ Adicionar";
+        const subtitleMarkup = product.subtitulo
+            ? `<p class="product-subtitle">${product.subtitulo}</p>`
+            : "";
 
         const card = document.createElement("article");
         card.className = product.destaque ? "product-card featured-card" : "product-card";
 
         const actionMarkup = qtyInCart === 0
-            ? `<button type="button" class="btn-add-direct" data-action="add" data-id="${product.id}">+ Adicionar</button>`
+            ? `<button type="button" class="btn-add-direct" data-action="add" data-id="${product.id}">${buttonLabel}</button>`
             : `<div class="card-qty-control">
                    <button type="button" data-action="dec" data-id="${product.id}">−</button>
                    <span>${qtyInCart}</span>
@@ -320,6 +326,7 @@ function appendProductCards(list) {
             </div>
             <div class="product-info">
                 <h3 class="product-name">${product.nome}</h3>
+                ${subtitleMarkup}
                 <p class="product-desc">${product.descricao}</p>
                 <div class="product-price">${formatBRL(product.preco)}</div>
                 ${actionMarkup}

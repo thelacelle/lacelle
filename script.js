@@ -627,7 +627,7 @@ document.getElementById("btn-whatsapp-order").addEventListener("click", () => {
     });
 
     const totalText = document.getElementById("drawer-total").textContent;
-    const text = encodeURIComponent(`Oi! gostaria de fazer um pedido:\n\n${orderLines.join("\n")}\n\nTotal: ${totalText}`);
+    const text = encodeURIComponent(`Oi! Vim finalizar minha sacola 🍪✨\n\n${orderLines.join("\n")}\n\nTotal: ${totalText}`);
     window.open(`https://wa.me/5511930302477?text=${text}`, "_blank");
 });
 

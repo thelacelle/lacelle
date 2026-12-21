@@ -618,17 +618,17 @@ document.getElementById("btn-whatsapp-order").addEventListener("click", () => {
     cartMap.forEach((qty, id) => {
         const product = productsCatalog.find(p => p.id === id);
         if (product) {
-            orderLines.push(`\u2022 ${qty}x ${product.nome} (${product.peso}) - ${formatBRL(product.preco * qty)}`);
+            orderLines.push(`\u2022 ${qty}x ${product.nome} (${product.peso})\n  ${formatBRL(product.preco * qty)}`);
         }
     });
 
     kitsCart.forEach(kit => {
-        orderLines.push(`\u2022 ${kit.qty}x ${kit.nome} [${kit.detalhes}] - ${formatBRL(kit.precoUnitario * kit.qty)}`);
+        orderLines.push(`\u2022 ${kit.qty}x ${kit.nome} [${kit.detalhes}]\n  ${formatBRL(kit.precoUnitario * kit.qty)}`);
     });
 
     const totalText = document.getElementById("drawer-total").textContent;
     const text = encodeURIComponent(
-        `Oi! Vim finalizar o meu pedido \u{1F36A}\u{2728}\n\n${orderLines.join("\n")}\n\nTotal: ${totalText} + frete`
+        `Oi! Vim finalizar o meu pedido \u{1F36A}\u{2728}\n\n${orderLines.join("\n\n")}\n\nTotal: ${totalText} + frete`
     );
     window.open(`https://api.whatsapp.com/send?phone=5511930302477&text=${text}`, "_blank");
 });

@@ -628,7 +628,7 @@ document.getElementById("btn-whatsapp-order").addEventListener("click", () => {
 
     const totalText = document.getElementById("drawer-total").textContent;
     const text = encodeURIComponent(
-        `Oi! Vim finalizar o meu pedido \u{1F36A}\u{2728}\n\n${orderLines.join("\n")}\n\nTotal: ${totalText}`
+        `Oi! Vim finalizar o meu pedido \u{1F36A}\u{2728}\n\n${orderLines.join("\n")}\n\nTotal: ${totalText} + frete`
     );
     window.open(`https://api.whatsapp.com/send?phone=5511930302477&text=${text}`, "_blank");
 });

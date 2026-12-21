@@ -627,8 +627,8 @@ document.getElementById("btn-whatsapp-order").addEventListener("click", () => {
     });
 
     const totalText = document.getElementById("drawer-total").textContent;
-    const text = encodeURIComponent(`Olá! Gostaria de fazer um pedido na LACELLE:\n\n${orderLines.join("\n")}\n\nTotal: ${totalText}`);
-    window.open(`https://wa.me/5511999999999?text=${text}`, "_blank");
+    const text = encodeURIComponent(`Oi! gostaria de fazer um pedido:\n\n${orderLines.join("\n")}\n\nTotal: ${totalText}`);
+    window.open(`https://wa.me/5511930302477?text=${text}`, "_blank");
 });
 
 /* CARROSSEL EDITORIAL */
